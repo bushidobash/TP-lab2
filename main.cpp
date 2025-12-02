@@ -1,7 +1,7 @@
 #include <iostream>
 #include <limits>
 #include "GroupManager.h"
-#include "utils.h"
+#include "FileWordSwapper.h"
 #include <windows.h>
 #include <locale>
 
@@ -110,14 +110,17 @@ int main() {
             } else if (choice == 9) {
                 manager.listAllStudentsWithAvgGreater(4.0);
             } else if (choice == 10) {
-                std::cout << "Введите имя входного файла: ";
-                std::string fname;
-                std::getline(std::cin, fname);
+                char filename[256];
+                std::cout << "Введите имя файла: ";
+                std::cin >> filename;
+
                 try {
-                    swapWordsInFileAndPrint(fname);
-                } catch (const std::exception& ex) {
-                    std::cout << "Ошибка при обработке файла: " << ex.what() << "\n";
+                    FileWordSwapper::SwapEveryTwoWords(filename);
                 }
+                catch (const char* err) {
+                    std::cout << err << std::endl;
+                }
+
             } else {
                 std::cout << "Неверный пункт меню.\n";
             }
