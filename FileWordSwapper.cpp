@@ -12,7 +12,7 @@ void FileWordSwapper::SwapEveryTwoWords(const char* filename)
         throw "Ошибка: невозможно открыть файл.";
     }
 
-    // --- узнать размер файла ---
+    //  узнать размер файла 
     file.seekg(0, ios::end);
     long size = file.tellg();
     file.seekg(0, ios::beg);
@@ -21,13 +21,13 @@ void FileWordSwapper::SwapEveryTwoWords(const char* filename)
         throw "Ошибка: файл пуст или недоступен.";
     }
 
-    // --- прочитать файл в один char* ---
+    //  прочитать файл в один char* 
     char* text = new char[size + 1];
     file.read(text, size);
     text[size] = '\0';
     file.close();
 
-    // --- разбор текста на слова через strtok ---
+    //  разбор текста на слова через strtok
     int capacity = 10;
     int count = 0;
     char** words = new char*[capacity];
@@ -60,14 +60,14 @@ void FileWordSwapper::SwapEveryTwoWords(const char* filename)
         throw "Ошибка: файл не содержит слов.";
     }
 
-    // --- переставить каждую пару ---
+    //  переставить каждую пару 
     for (int i = 0; i < count - 1; i += 2) {
         char* t = words[i];
         words[i] = words[i + 1];
         words[i + 1] = t;
     }
 
-    // --- вывод результата ---
+    //  вывод результата 
     cout << "\n--- Результат перестановки слов ---\n";
     for (int i = 0; i < count; i++) {
         cout << words[i] << " ";
