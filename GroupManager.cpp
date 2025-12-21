@@ -54,7 +54,7 @@ void GroupManager::appendGroup(Group* g) {
 }
 
 void GroupManager::sortByGroupNumber() {
-    // простой пузырёк - нет STL
+    // простой пузырёк
     for (int i = 0; i < groupCount - 1; ++i) {
         for (int j = 0; j < groupCount - 1 - i; ++j) {
             if (groups[j]->getGroupNumber() > groups[j+1]->getGroupNumber()) {

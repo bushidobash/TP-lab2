@@ -20,7 +20,7 @@ public:
     int getGradeCount() const;
     double getAverage() const;
 
-    // edit single grade
+    // работа с одной оценкой
     void setGradeAt(int idx, double value);
     double getGradeAt(int idx) const;
 
